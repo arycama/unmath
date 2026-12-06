@@ -41,5 +41,7 @@ namespace Unmath
 			var t = numerator * Rcp(denominator);
 			return origin + direction * t;
 		}
+
+		public readonly Plane Translate(Float3 translation) => new(normal, distance + normal.Dot(translation));
 	}
 }
