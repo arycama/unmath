@@ -175,10 +175,12 @@ namespace Unmath
 			m33: 0
 		);
 
-		public static Float4x4 PerspectiveReverseZInverse(Float2 tanHalfFov, float near, float far) => new
+		public static Float4x4 PerspectiveReverseZInverse(Float2 tanHalfFov, float near, float far, Float2 offset = default, bool isFlipped = false) => new
 		(
 			m00: tanHalfFov.x,
-			m11: tanHalfFov.y,
+			m02: -offset.x * tanHalfFov.x,
+			m11: isFlipped ? -tanHalfFov.y : tanHalfFov.y,
+			m12: (isFlipped ? offset.y : -offset.y) * tanHalfFov.y,
 			m22: 0.0f,
 			m23: 1.0f,
 			m32: (far - near) / (near * far),
