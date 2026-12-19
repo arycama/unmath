@@ -9,6 +9,7 @@ namespace Unmath
 
 		public readonly Int2 xy => new(x, y);
 		public readonly Int2 xz => new(x, z);
+		public readonly Int2 yz => new(y, z);
 
 		public Int3(int x, int y, int z)
 		{

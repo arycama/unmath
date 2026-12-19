@@ -52,6 +52,8 @@ namespace Unmath
 
 		public override string ToString() => $"({x}, {y})";
 
+		public readonly Float2 Abs => new(Math.Abs(x), Math.Abs(y));
+
 		public readonly float SquareMagnitude => Dot(this);
 
 		public readonly float RcpMagnitude => Rsqrt(SquareMagnitude);
@@ -59,6 +61,9 @@ namespace Unmath
 		public readonly float Magnitude => Rcp(RcpMagnitude);
 
 		public readonly Float2 Normalized => RcpMagnitude * this;
+
+		public readonly float MaxComponent => Math.Max(x, y);
+
 
 		public static Float2 DeltaAngle(Float2 a, Float2 b) => new(Math.DeltaAngle(a.x, b.x), Math.DeltaAngle(a.y, b.y));
 
@@ -87,7 +92,6 @@ namespace Unmath
 
 		public readonly float Dot(Float2 a) => x * a.x + y * a.y;
 
-		public static Float2 Abs(Float2 a) => new(Math.Abs(a.x), Math.Abs(a.y));
 		public static Float2 Square(Float2 a) => a * a;
 		public static Float2 Sqrt(Float2 a) => new(Math.Sqrt(a.x), Math.Sqrt(a.y));
 

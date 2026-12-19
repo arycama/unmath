@@ -19,6 +19,7 @@ namespace Unmath
 
 		public Float4(Float2 xy, Float2 zw) : this(xy.x, xy.y, zw.x, zw.y) { }
 		public Float4(Float3 xyz, float w) : this(xyz.x, xyz.y, xyz.z, w) { }
+		public Float4(Float2 xy, float z, float w) : this(xy.x, xy.y, z, w) { }
 
 		public Float2 xy { readonly get => new(x, y); set { (x, y) = value; } }
 		public Float3 xyz { readonly get => new(x, y, z); set { (x, y, z) = value; } }
