@@ -206,6 +206,7 @@ namespace Unmath
 					var x2 = Float4.Csum(abcd * abcd * new Float4(-1f, 1f, -1f, 1f));
 					euler = new Float3(Atan2(x1, x2), -Asin(y1), 0.0f);
 				}
+
 				return Degrees(euler.yzx);
 			}
 		}
@@ -319,18 +320,18 @@ namespace Unmath
 		{
 			return Normalize(current.Rotate(new Quaternion(0.5f * deltaTime * velocity, 1)));
 
-			var w = velocity.SquareMagnitude;
+			//var w = velocity.SquareMagnitude;
 
-			if (w == 0.0f)
-				return current;
+			//if (w == 0.0f)
+			//	return current;
 
-			w = Sqrt(w);
-			var v = Time.deltaTime * w * 0.5f;
-			var s = Sin(v) / w;
-			var q = Cos(v);
-			var pqr = velocity * s;
-			var quatVel = new Quaternion(pqr, 0);
-			return Normalize(quatVel.Rotate(current) + current * q);
+			//w = Sqrt(w);
+			//var v = Time.deltaTime * w * 0.5f;
+			//var s = Sin(v) / w;
+			//var q = Cos(v);
+			//var pqr = velocity * s;
+			//var quatVel = new Quaternion(pqr, 0);
+			//return Normalize(quatVel.Rotate(current) + current * q);
 		}
 
 		public static Quaternion IntegrateVelocity(Quaternion current, Float3 velocity)
@@ -343,8 +344,8 @@ namespace Unmath
 		{
 			// TODO: FIx issues with forward == up
 			return UnityEngine.Quaternion.LookRotation(forward, up);
-			var right = Float3.Normalize(up.Cross(forward));
-			return new(new Float3x3(right, forward.Cross(right), forward));
+			//var right = Float3.Normalize(up.Cross(forward));
+			//return new(new Float3x3(right, forward.Cross(right), forward));
 		}
 
 		/// <summary> Calculates a quaternion with the specified forward direction, with world up </summary>
