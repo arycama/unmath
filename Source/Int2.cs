@@ -32,5 +32,8 @@ namespace Unmath
 		public static Int2 operator -(Int2 a, Int2 b) => new(a.x - b.x, a.y - b.y);
 		public static Int2 operator *(Int2 a, Int2 b) => new(a.x * b.x, a.y * b.y);
 		public static Int2 operator /(Int2 a, Int2 b) => new(a.x / b.x, a.y / b.y);
+
+		public readonly Int2 Min(Int2 a) => new(Math.Min(x, a.x), Math.Min(y, a.y));
+		public readonly Int2 Max(Int2 a) => new(Math.Max(x, a.x), Math.Max(y, a.y));
 	}
 }
