@@ -1,7 +1,7 @@
 ﻿using System;
-using UnityEngine;
 using static Unmath.Math;
 using static Unmath.Float3;
+using Plane = Unmath.Plane;
 
 namespace Unmath
 {
@@ -92,12 +92,12 @@ namespace Unmath
 				c2.x * TripleProduct(c0.yzw, c1.yzw, c3.yzw) -
 				c3.x * TripleProduct(c0.yzw, c1.yzw, c2.yzw);
 
-		public readonly Float4x4 Inverse => Matrix4x4.Inverse(this);
+		public readonly Float4x4 Inverse => UnityEngine.Matrix4x4.Inverse(this);
 		public readonly Float4x4 Transpose => new(r0, r1, r2, r3);
 
-		public static implicit operator Matrix4x4(Float4x4 a) => new(a.c0, a.c1, a.c2, a.c3);
+		public static implicit operator UnityEngine.Matrix4x4(Float4x4 a) => new(a.c0, a.c1, a.c2, a.c3);
 
-		public static implicit operator Float4x4(Matrix4x4 a) => new(a.GetColumn(0), a.GetColumn(1), a.GetColumn(2), a.GetColumn(3));
+		public static implicit operator Float4x4(UnityEngine.Matrix4x4 a) => new(a.GetColumn(0), a.GetColumn(1), a.GetColumn(2), a.GetColumn(3));
 
 		public static Float4x4 Identity => new();
 
@@ -190,7 +190,7 @@ namespace Unmath
 		public static Float4x4 Perspective(float fov, float aspect, float near, float far)
 		{
 			// TODO: Implement properly
-			var matrix = Matrix4x4.Perspective(fov, aspect, near, far);
+			var matrix = UnityEngine.Matrix4x4.Perspective(fov, aspect, near, far);
 			matrix.SetColumn(2, -matrix.GetColumn(2));
 			return matrix;
 		}
@@ -244,7 +244,7 @@ namespace Unmath
 				_ => throw new ArgumentOutOfRangeException(nameof(plane), "Index must be between 0 and 5"),
 			};
 
-			return result * result.xyz.RcpMagnitude;
+			return new Plane(result * result.xyz.RcpMagnitude);
 		}
 	}
 }

@@ -1,16 +1,19 @@
+using System.Diagnostics;
 using static Unmath.Math;
 
 namespace Unmath
 {
+	[DebuggerDisplay("({normal}, {distance})")]
 	public struct Plane
 	{
-		public Float3 normal;
-		public float distance;
+		public Float4 plane;
+		public readonly Float3 normal => plane.xyz;
+		public readonly float distance => plane.w;
 
-		public Plane(Float3 normal, float distance)
+		public Plane(Float4 plane) => this.plane = plane;
+
+		public Plane(Float3 normal, float distance) : this(new(normal, distance))
 		{
-			this.normal = normal;
-			this.distance = distance;
 		}
 
 		public Plane(Float3 normal, Float3 point) : this(normal, -normal.Dot(point))
@@ -19,8 +22,9 @@ namespace Unmath
 
 		public Plane(Float3 a, Float3 b, Float3 c)
 		{
-			normal = (b - a).Cross(c - a).Normalized;
-			distance = -normal.Dot(a);
+			var normal = (b - a).Cross(c - a).Normalized;
+			var distance = -normal.Dot(a);
+			plane = new(normal, distance);
 		}
 
 		public static implicit operator UnityEngine.Plane(Plane plane) => new(plane.normal, plane.distance);
