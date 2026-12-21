@@ -1,0 +1,18 @@
+{
+    "name": "Unmath.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:234d1a8f0805642469a12616ea271347"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
