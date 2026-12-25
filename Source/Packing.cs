@@ -89,5 +89,23 @@ namespace Unmath
 
 			return PackUNorm1010102((uint)qX, (uint)qY, (uint)diamondAngleQuantized, alpha2);
 		}
+
+		public static Float2 NormalToOctahedralUv(Float3 n)
+		{
+			n *= Rcp(n.Abs.Dot(1.0f));
+			var t = Saturate(-n.z);
+
+			Float2 result;
+			result.x = n.x + (n.x >= 0.0f ? t : -t);
+			result.y = n.y + (n.y >= 0.0f ? t : -t);
+			return result;
+		}
+
+		public static short FloatToSNorm(float x)
+		{
+			var c = x * 32767.0f;
+			c += c >= 0.0f ? 0.5f : -0.5f;
+			return (short)c;
+		}
 	}
 }

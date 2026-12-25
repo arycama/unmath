@@ -1,10 +1,11 @@
 ﻿using System;
 using static Unmath.Math;
 using static Unmath.Float3;
-using Plane = Unmath.Plane;
+using System.Diagnostics;
 
 namespace Unmath
 {
+	[DebuggerDisplay("{r0} {r1} {r2} {r3}")]
 	public struct Float4x4
 	{
 		public static readonly Float3[] lookAtList =
