@@ -188,6 +188,30 @@ namespace Unmath
 			m33: 1.0f / far
 		);
 
+		public static Float4x4 PerspectiveReverseZInfinite(Float2 tanHalfFov, float near, Float2 offset = default, bool isFlipped = false) => new
+		(
+			m00: 1.0f / tanHalfFov.x,
+			m02: offset.x,
+			m11: 1.0f / (isFlipped ? -tanHalfFov.y : tanHalfFov.y),
+			m12: isFlipped ? -offset.y : offset.y,
+			m22: 0.0f,
+			m23: near,
+			m32: 1.0f,
+			m33: 0
+		);
+
+		public static Float4x4 PerspectiveReverseZInfiniteInverse(Float2 tanHalfFov, float near, Float2 offset = default, bool isFlipped = false) => new
+		(
+			m00: tanHalfFov.x,
+			m02: -offset.x * tanHalfFov.x,
+			m11: isFlipped ? -tanHalfFov.y : tanHalfFov.y,
+			m12: (isFlipped ? offset.y : -offset.y) * tanHalfFov.y,
+			m22: 0.0f,
+			m23: 1.0f,
+			m32: 1.0f / near,
+			m33: 0.0f
+		);
+
 		public static Float4x4 Perspective(float fov, float aspect, float near, float far)
 		{
 			// TODO: Implement properly
