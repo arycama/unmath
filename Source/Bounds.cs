@@ -104,7 +104,7 @@ namespace Unmath
 		public readonly Bounds Transform(Float4x4 matrix)
 		{
 			Float3 min = default, max = default;
-			for(var i = 0; i < 8; i++)
+			for (var i = 0; i < 8; i++)
 			{
 				var point = GetCorner(i);
 				var projectedPoint = matrix.MultiplyPointProj(point);
